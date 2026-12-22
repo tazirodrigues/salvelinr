@@ -48,7 +48,7 @@ interpolateDepths <- function(df, var = "Temp", time_col, depth_col,
   df <- zoo::na.approx(df); df <- as.data.frame(df)
   df <- reshape2::melt(df, id.vars = depth_col)
   names(df) <- c(depth_col, time_col, var)
-  df[[time_col]] <- as.POSIXct(df[[time_col]], pos.con)
+  df[[time_col]] <- as.POSIXct(df[[time_col]], format = pos.con)
 
   return(df)
 
