@@ -41,6 +41,7 @@ You may have temperature data to work with as well. The following functions will
 
 ## Update Log
 
+- December 2026: `interpolateDepths` updated. This function now only explicitly assigns date-time classes to the output date(-time) column if/when requested. 🕰️ 
 - October 2026: `readVdatFolder` uploaded. 📖
 - September 2026: Basic tutorial for working through depth data uploaded. Install by running the following code: `learnr::run_tutorial(name = "intro-whitefish", package = "salvelinr")`. 🐠
 - June 2026: `steplengths` uploaded. 🗺️
