@@ -21,7 +21,8 @@
 #' reshape2 "dcast"
 
 interpolateDepths <- function(df, var = "Temp", time_col, depth_col,
-                              min, max, interval, pos.con = "%Y-%m-%d",
+                              min, max, interval, convert.times = FALSE,
+                              pos.con = "%Y-%m-%d",
                               sinkends = FALSE) {
 
   if (class(df[[var]]) != "numeric") { stop("Variable of interest must be numeric") }
@@ -48,7 +49,12 @@ interpolateDepths <- function(df, var = "Temp", time_col, depth_col,
   df <- zoo::na.approx(df); df <- as.data.frame(df)
   df <- reshape2::melt(df, id.vars = depth_col)
   names(df) <- c(depth_col, time_col, var)
-  df[[time_col]] <- as.POSIXct(df[[time_col]], format = pos.con)
+
+  if(convert.times == TRUE) {
+
+    df[[time_col]] <- as.POSIXct(df[[time_col]], format = pos.con)
+
+  } else {print ("Please double-check the date-time class in the output.")}
 
   return(df)
 
