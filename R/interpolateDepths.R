@@ -9,8 +9,10 @@
 #' @param min Minimum depth up to which to interpolate
 #' @param max Maximum depth down to which to interpolate
 #' @param interval Resolution (in metres) of interpolated data frame.
-#' @param pos.con Configuration of POSIX object. Defaults to "%Y-%m-%d"
 #' @param sinkends Boolean value related to whether data should be "sunk" to min and max values even if there are no measured values on which to base the interpolation.
+#' @param convert.times Converts time values back to POSIXct objects according to pos.con value. Defaults to FALSE.
+#' @param midnights Adds 1 minute to all times due to issues with midnight not printing as expected. Defaults to FALSE.
+#' @param pos.con Configuration of POSIX object. Defaults to "%Y-%m-%d"
 #'
 #' @return Interpolated data for the variable of interest.
 #' @examples
@@ -21,9 +23,9 @@
 #' reshape2 "dcast"
 
 interpolateDepths <- function(df, var = "Temp", time_col, depth_col,
-                              min, max, interval, convert.times = FALSE,
-                              pos.con = "%Y-%m-%d",
-                              sinkends = FALSE) {
+                              min, max, interval, sinkends = FALSE,
+                              convert.times = FALSE, midnights = FALSE,
+                              pos.con = "%Y-%m-%d") {
 
   if (class(df[[var]]) != "numeric") { stop("Variable of interest must be numeric") }
   if (class(df[[depth_col]]) != "numeric") { stop("Depths must be numeric") }
@@ -32,6 +34,13 @@ interpolateDepths <- function(df, var = "Temp", time_col, depth_col,
   names(depth_df) <- depth_col
 
   # go to the data we have
+
+  if(midnights == TRUE) {
+
+    df[[time_col]] <- df[[time_col]] + 60
+    print("All times moved forward by one minute.")
+
+    }
 
   df <- reshape2::dcast(df[, c(time_col, depth_col, var)], df[[depth_col]] ~ df[[time_col]], mean)
   names(df)[names(df) == "df[[depth_col]]"] <- depth_col
